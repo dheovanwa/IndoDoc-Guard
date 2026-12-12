@@ -28,13 +28,13 @@ Eksekusi setiap task secara berurutan. Selesaikan dan verifikasi tiap task sebel
 - [x] **3.4** Tulis unit test ketat di `backend/tests/test_pii_guard.py`: pastikan 0% raw NIK, NPWP, Nama, TTL, Alamat, dan HP lolos ke `redacted_text` maupun `redacted_ocr_lines`, termasuk pada teks KTP dengan typo OCR (`Narna`, `Alarnat`).
 
 ## Milestone 4: Structured Parsing (Gemini + Langfuse) & Deterministic Validators
-- [ ] **4.1** Definisikan schema Pydantic v2 di `backend/app/schemas/documents.py` untuk `KTPData`, `NPWPData`, `FakturPajakData`, `VendorInvoiceData`, dan wrapper `ExtractionOutput` (termasuk `doc_type`).
-- [ ] **4.2** Buat `backend/app/core/llm_parser.py` menggunakan `google-genai` (`gemini-2.5-flash-lite`) dengan *structured output* Pydantic v2. Pastikan input prompt **hanya** menerima `redacted_text`, di-wrap dengan trace **Langfuse**, dan memiliki 1x retry + fallback aman jika gagal.
-- [ ] **4.3** Buat `backend/app/core/validators.py` untuk validasi deterministik pasca-ekstraksi:
+- [x] **4.1** Definisikan schema Pydantic v2 di `backend/app/schemas/documents.py` untuk `KTPData`, `NPWPData`, `FakturPajakData`, `VendorInvoiceData`, dan wrapper `ExtractionOutput` (termasuk `doc_type`).
+- [x] **4.2** Buat `backend/app/core/llm_parser.py` menggunakan `google-genai` (`gemini-2.5-flash-lite`) dengan *structured output* Pydantic v2. Pastikan input prompt **hanya** menerima `redacted_text`, di-wrap dengan trace **Langfuse**, dan memiliki 1x retry + fallback aman jika gagal.
+- [x] **4.3** Buat `backend/app/core/validators.py` untuk validasi deterministik pasca-ekstraksi:
   - Cek aritmatika Faktur Pajak (mendukung PPN 11%, PPN 12% langsung, dan PPN 12% DPP Nilai Lain `11/12`, toleransi `± Rp 10`, plus label skema tarif terdeteksi).
   - Cek aritmatika Vendor Invoice (`sum(line_items) == subtotal`, `subtotal - discount + tax == grand_total` dalam toleransi `± Rp 10`).
   - Gabungkan hasil validasi lokal NIK/NPWP dari Milestone 3 ke format standar `ValidationResult`.
-- [ ] **4.4** Tulis unit test di `backend/tests/test_validators.py` mencakup semua skema PPN (11%, 12%, DPP 11/12), batas toleransi `± Rp 10`, dan kasus mismatch.
+- [x] **4.4** Tulis unit test di `backend/tests/test_validators.py` mencakup semua skema PPN (11%, 12%, DPP 11/12), batas toleransi `± Rp 10`, dan kasus mismatch.
 
 ## Milestone 5: Triage Engine, API Endpoints & 3 Synthetic Demo Samples
 - [ ] **5.1** Buat `backend/app/core/triage.py` yang mengevaluasi `ocr_mean_confidence`, `blur_score`, `skew_angle`, dan `validation_results` untuk menentukan `AUTO_APPROVED` vs `NEEDS_REVIEW` beserta `triage_reasons`.
