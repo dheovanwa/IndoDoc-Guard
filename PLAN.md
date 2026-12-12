@@ -18,14 +18,14 @@ Eksekusi setiap task secara berurutan. Selesaikan dan verifikasi tiap task sebel
 - [x] **2.4** Tulis unit test di `backend/tests/test_preprocess_ocr.py` untuk menguji downscale gambar >1600px, deteksi gambar blur vs. tajam, dan ekstraksi teks dari gambar sintetis sederhana.
 
 ## Milestone 3: UU PDP PII Guardrail (Presidio & Local Validators)
-- [ ] **3.1** Buat `backend/app/core/pii_recognizers.py` berisi custom Presidio `PatternRecognizer` untuk:
+- [x] **3.1** Buat `backend/app/core/pii_recognizers.py` berisi custom Presidio `PatternRecognizer` untuk:
   - `ID_NIK` (16 digit)
   - `ID_NPWP` (15 & 16 digit)
   - `ID_PHONE` (format nomor HP Indonesia)
   - `ID_KTP_LABELLED_PII` (*fuzzy/tolerant regex* + *next-line fallback* untuk `Nama`, `Tempat/Tgl Lahir`, `Alamat`, `RT/RW`, `Kel/Desa`, `Kecamatan`).
-- [ ] **3.2** Tambahkan fungsi validasi deterministik lokal untuk NIK (cek kode wilayah, tanggal lahir DDMMYY + aturan perempuan `+40`, panjang 16 digit) dan NPWP (15/16 digit) di `backend/app/core/pii_guard.py`.
-- [ ] **3.3** Implementasikan orchestrator `redact_ocr_lines()` di `pii_guard.py`: jalankan validasi lokal NIK/NPWP sebelum masking, redact teks penuh maupun per baris `redacted_ocr_lines` dengan placeholder bertipe (`<ID_NIK_1>`, dst.), dan kembalikan ringkasan `pii_entities_detected` tanpa nilai mentah.
-- [ ] **3.4** Tulis unit test ketat di `backend/tests/test_pii_guard.py`: pastikan 0% raw NIK, NPWP, Nama, TTL, Alamat, dan HP lolos ke `redacted_text` maupun `redacted_ocr_lines`, termasuk pada teks KTP dengan typo OCR (`Narna`, `Alarnat`).
+- [x] **3.2** Tambahkan fungsi validasi deterministik lokal untuk NIK (cek kode wilayah, tanggal lahir DDMMYY + aturan perempuan `+40`, panjang 16 digit) dan NPWP (15/16 digit) di `backend/app/core/pii_guard.py`.
+- [x] **3.3** Implementasikan orchestrator `redact_ocr_lines()` di `pii_guard.py`: jalankan validasi lokal NIK/NPWP sebelum masking, redact teks penuh maupun per baris `redacted_ocr_lines` dengan placeholder bertipe (`<ID_NIK_1>`, dst.), dan kembalikan ringkasan `pii_entities_detected` tanpa nilai mentah.
+- [x] **3.4** Tulis unit test ketat di `backend/tests/test_pii_guard.py`: pastikan 0% raw NIK, NPWP, Nama, TTL, Alamat, dan HP lolos ke `redacted_text` maupun `redacted_ocr_lines`, termasuk pada teks KTP dengan typo OCR (`Narna`, `Alarnat`).
 
 ## Milestone 4: Structured Parsing (Gemini + Langfuse) & Deterministic Validators
 - [ ] **4.1** Definisikan schema Pydantic v2 di `backend/app/schemas/documents.py` untuk `KTPData`, `NPWPData`, `FakturPajakData`, `VendorInvoiceData`, dan wrapper `ExtractionOutput` (termasuk `doc_type`).
