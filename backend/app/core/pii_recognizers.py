@@ -31,7 +31,7 @@ _LABEL_ONLY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
     ),
     (
         re.compile(
-            r"^\s*(?:[A4][l1i][a4](?:m|rn|in)[a4]t|R[T7]\s*[/\\|\-]\s*R[WV](?:V)?|K[e3](?:[l1i](?:urahan|\s*[/\\|\-]?\s*D[e3]s[a4])|V\s*D[e3]s[a4])|K[e3]c(?:[a4](?:m|rn|in)[a4]t[a4]n|\.))\s*[:;=\-]?\s*$",
+            r"^\s*(?:[A4][l1i][a4](?:m|rn|in)[a4]t|R[T7]\s*[/\\|\-]\s*R[WV](?:V)?|K[e3][l1iV]+(?:urahan|\s*[/\\|\-]?\s*D[e3]s[a4])|K[e3]c(?:[a4](?:m|rn|in)[a4]t[a4]n|\.))\s*[:;=\-]?\s*$",
             re.IGNORECASE,
         ),
         "ID_ADDRESS",
@@ -39,7 +39,7 @@ _LABEL_ONLY_PATTERNS: tuple[tuple[re.Pattern[str], str], ...] = (
 )
 
 _LABEL_PREFIX_RE = re.compile(
-    r"^\s*(?:N[I1l]K|NPWP|N[a4](?:m|rn|in|nn)[a4o]|T[e3](?:m|rn|in)p[a4]t\s*[/\\|,\-]?\s*(?:T[gq9][l1i]\.?\s*)?L[a4]h[i1l]r|T[gq9][l1i]\.?\s*L[a4]h[i1l]r|TTL|[A4][l1i][a4](?:m|rn|in)[a4]t|R[T7]\s*[/\\|\-]\s*R[WV](?:V)?|K[e3](?:[l1i](?:urahan|\s*[/\\|\-]?\s*D[e3]s[a4])|V\s*D[e3]s[a4])|K[e3]c(?:[a4](?:m|rn|in)[a4]t[a4]n|\.))\b",
+    r"^\s*(?:N[I1l]K|NPWP|N[a4](?:m|rn|in|nn)[a4o]|T[e3](?:m|rn|in)p[a4]t\s*[/\\|,\-]?\s*(?:T[gq9][l1i]\.?\s*)?L[a4]h[i1l]r|T[gq9][l1i]\.?\s*L[a4]h[i1l]r|TTL|[A4][l1i][a4](?:m|rn|in)[a4]t|R[T7]\s*[/\\|\-]\s*R[WV](?:V)?|K[e3][l1iV]+(?:urahan|\s*[/\\|\-]?\s*D[e3]s[a4])|K[e3]c(?:[a4](?:m|rn|in)[a4]t[a4]n|\.))\b",
     re.IGNORECASE,
 )
 
@@ -222,7 +222,7 @@ def build_indonesian_recognizers() -> list[PatternRecognizer]:
             ),
             Pattern(
                 name="ktp_keldesa",
-                regex=r"(?im)^\s*K[e3](?:[l1i](?:urahan|\s*[/\\|\-]?\s*D[e3]s[a4])|V\s*D[e3]s[a4])(?:\s*[:;=\-]\s*|\s+)(?P<value>[^\n]*[A-Za-z0-9][^\n]*?)\s*$",
+                regex=r"(?im)^\s*K[e3][l1iV]+(?:urahan|\s*[/\\|\-]?\s*D[e3]s[a4])(?:\s*[:;=\-]\s*|\s+)(?P<value>[^\n]*[A-Za-z0-9][^\n]*?)\s*$",
                 score=0.92,
             ),
             Pattern(

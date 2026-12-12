@@ -44,13 +44,13 @@ Eksekusi setiap task secara berurutan. Selesaikan dan verifikasi tiap task sebel
 - [x] **5.5** Tulis integration test di `backend/tests/test_api.py` (dengan mock LLM client) untuk memverifikasi alur end-to-end ketiga sampel sintetis dan aksi Human Review.
 
 ## Milestone 6: Automated Eval Harness (`evals/`)
-- [ ] **6.1** Buat `backend/evals/generate_dataset.py` untuk men-generate 24 dokumen sintetis terprogram (6 per tipe dokumen: clean, blurry, tilted, arithmetic mismatch) beserta file `ground_truth.json`.
-- [ ] **6.2** Buat `backend/evals/metrics.py` untuk menghitung:
+- [x] **6.1** Buat `backend/evals/generate_dataset.py` untuk men-generate 24 dokumen sintetis terprogram (6 per tipe dokumen: clean, blurry, tilted, arithmetic mismatch) beserta file `ground_truth.json`.
+- [x] **6.2** Buat `backend/evals/metrics.py` untuk menghitung:
   - **Field F1** (perbandingan field non-PII hasil ekstraksi vs ground truth)
   - **PII Leakage Rate** (cek keberadaan substring PII asli dari ground truth pada `redacted_text` & prompt LLM — wajib `0.0%`)
   - **p95 Latency** (ms)
   - **Estimated Cost** (Rp per 1.000 dokumen berdasarkan token usage Gemini 2.5 Flash-Lite).
-- [ ] **6.3** Buat `backend/evals/run_eval.py` yang menjalankan dataset terhadap pipeline dan mencetak ringkasan tabel Markdown siap tempel ke `README.md`.
+- [x] **6.3** Buat `backend/evals/run_eval.py` yang menjalankan dataset terhadap pipeline dan mencetak ringkasan tabel Markdown siap tempel ke `README.md`.
 
 ## Milestone 7: Next.js Review Queue UI & Deployment Readiness
 - [ ] **7.1** Inisialisasi aplikasi Next.js (App Router + TypeScript + Tailwind CSS) di `frontend/` dan buat typed API client di `frontend/src/lib/api.ts`.

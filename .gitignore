@@ -16,3 +16,4 @@ out/
 
 .DS_Store
 Thumbs.db
+backend/evals/dataset/
