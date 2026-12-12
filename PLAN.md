@@ -53,10 +53,10 @@ Eksekusi setiap task secara berurutan. Selesaikan dan verifikasi tiap task sebel
 - [x] **6.3** Buat `backend/evals/run_eval.py` yang menjalankan dataset terhadap pipeline dan mencetak ringkasan tabel Markdown siap tempel ke `README.md`.
 
 ## Milestone 7: Next.js Review Queue UI & Deployment Readiness
-- [ ] **7.1** Inisialisasi aplikasi Next.js (App Router + TypeScript + Tailwind CSS) di `frontend/` dan buat typed API client di `frontend/src/lib/api.ts`.
-- [ ] **7.2** Buat komponen `UploadPanel.tsx` (upload drag-and-drop + 3 tombol satu-klik untuk sampel sintetis).
-- [ ] **7.3** Buat komponen `RedactedPreview.tsx` (menampilkan teks PII ter-redaksi yang dikirim ke LLM dengan highlight warna pada token `<ID_...>` serta badge metrik OCR/blur).
-- [ ] **7.4** Buat komponen `ValidationPanel.tsx` (menampilkan JSON terstruktur + badge status hijau/merah untuk checksum NIK/NPWP, aritmatika, skema PPN, dan status triage).
-- [ ] **7.5** Buat komponen `ReviewQueueTab.tsx` (daftar dokumen `NEEDS_REVIEW`, tampilan `redacted_ocr_lines` + skor confidence per baris + alasan gagal validasi, editor JSON sederhana, serta tombol Approve/Reject).
-- [ ] **7.6** Buat `backend/Dockerfile` (multi-stage build, unduh `en_core_web_sm` dan model RapidOCR saat build time agar cold start cepat dan RAM $\le 2$ GB).
-- [ ] **7.7** Lakukan verifikasi akhir: jalankan `docker compose up --build`, uji alur 2-Minute Recruiter Verification untuk ketiga sampel sintetis di browser, dan pastikan seluruh `pytest` lulus.
+- [x] **7.1** Inisialisasi aplikasi Next.js (App Router + TypeScript + Tailwind CSS) di `frontend/` dan buat typed API client di `frontend/src/lib/api.ts`.
+- [x] **7.2** Buat komponen `UploadPanel.tsx` (upload drag-and-drop + 3 tombol satu-klik untuk sampel sintetis).
+- [x] **7.3** Buat komponen `RedactedPreview.tsx` (menampilkan teks PII ter-redaksi yang dikirim ke LLM dengan highlight warna pada token `<ID_...>` serta badge metrik OCR/blur).
+- [x] **7.4** Buat komponen `ValidationPanel.tsx` (menampilkan JSON terstruktur + badge status hijau/merah untuk checksum NIK/NPWP, aritmatika, skema PPN, dan status triage).
+- [x] **7.5** Buat komponen `ReviewQueueTab.tsx` (daftar dokumen `NEEDS_REVIEW`, tampilan `redacted_ocr_lines` + skor confidence per baris + alasan gagal validasi, editor JSON sederhana, serta tombol Approve/Reject).
+- [x] **7.6** Buat `backend/Dockerfile` (multi-stage build, unduh `en_core_web_sm` dan model RapidOCR saat build time agar cold start cepat dan RAM $\le 2$ GB).
+- [x] **7.7** Lakukan verifikasi akhir: jalankan `docker compose up --build`, uji alur 2-Minute Recruiter Verification untuk ketiga sampel sintetis di browser, dan pastikan seluruh `pytest` lulus.
