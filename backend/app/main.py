@@ -5,14 +5,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 
+from app.api.v1 import documents, review
 from app.config import settings
 from app.core.ocr import get_ocr_engine, is_ocr_ready
+from app.core.pii_guard import get_pii_analyzer
 from app.db.session import engine
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     get_ocr_engine()
+    get_pii_analyzer()
     yield
 
 
@@ -25,6 +28,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(documents.router)
+app.include_router(review.router)
 
 
 def _check_db() -> bool:

@@ -56,6 +56,8 @@ def _detect_mime_type(raw_bytes: bytes, content_type: str | None) -> str:
 
     if content_type:
         normalized = content_type.split(";", 1)[0].strip().lower()
+        if normalized == "image/jpg":
+            normalized = "image/jpeg"
         if normalized not in ALLOWED_MIME_TYPES:
             raise UnsupportedMediaTypeError(f"Unsupported content type: {normalized}")
 

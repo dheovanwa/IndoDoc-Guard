@@ -37,11 +37,11 @@ Eksekusi setiap task secara berurutan. Selesaikan dan verifikasi tiap task sebel
 - [x] **4.4** Tulis unit test di `backend/tests/test_validators.py` mencakup semua skema PPN (11%, 12%, DPP 11/12), batas toleransi `± Rp 10`, dan kasus mismatch.
 
 ## Milestone 5: Triage Engine, API Endpoints & 3 Synthetic Demo Samples
-- [ ] **5.1** Buat `backend/app/core/triage.py` yang mengevaluasi `ocr_mean_confidence`, `blur_score`, `skew_angle`, dan `validation_results` untuk menentukan `AUTO_APPROVED` vs `NEEDS_REVIEW` beserta `triage_reasons`.
-- [ ] **5.2** Buat script pembuat 3 gambar sampel sintetis di `backend/app/assets/samples/` (`clean_faktur_pajak.png`, `tilted_blurry_ktp.png`, `mismatched_vendor_invoice.png`) menggunakan Pillow/OpenCV dengan data 100% fiktif.
-- [ ] **5.3** Implementasikan endpoint di `backend/app/api/v1/documents.py` (`POST /extract`, `GET /samples`, `POST /samples/{sample_id}/extract`) dengan jaminan **Zero-Retention** (hapus buffer/temp file di blok `finally` + catat `RAW_FILE_PURGED` di `audit_logs`).
-- [ ] **5.4** Implementasikan endpoint di `backend/app/api/v1/review.py` (`GET /queue`, `GET /{job_id}`, `PATCH /{job_id}`) beserta pencatatan `HUMAN_REVIEWED` di `audit_logs`.
-- [ ] **5.5** Tulis integration test di `backend/tests/test_api.py` (dengan mock LLM client) untuk memverifikasi alur end-to-end ketiga sampel sintetis dan aksi Human Review.
+- [x] **5.1** Buat `backend/app/core/triage.py` yang mengevaluasi `ocr_mean_confidence`, `blur_score`, `skew_angle`, dan `validation_results` untuk menentukan `AUTO_APPROVED` vs `NEEDS_REVIEW` beserta `triage_reasons`.
+- [x] **5.2** Buat script pembuat 3 gambar sampel sintetis di `backend/app/assets/samples/` (`clean_faktur_pajak.png`, `tilted_blurry_ktp.png`, `mismatched_vendor_invoice.png`) menggunakan Pillow/OpenCV dengan data 100% fiktif.
+- [x] **5.3** Implementasikan endpoint di `backend/app/api/v1/documents.py` (`POST /extract`, `GET /samples`, `POST /samples/{sample_id}/extract`) dengan jaminan **Zero-Retention** (hapus buffer/temp file di blok `finally` + catat `RAW_FILE_PURGED` di `audit_logs`).
+- [x] **5.4** Implementasikan endpoint di `backend/app/api/v1/review.py` (`GET /queue`, `GET /{job_id}`, `PATCH /{job_id}`) beserta pencatatan `HUMAN_REVIEWED` di `audit_logs`.
+- [x] **5.5** Tulis integration test di `backend/tests/test_api.py` (dengan mock LLM client) untuk memverifikasi alur end-to-end ketiga sampel sintetis dan aksi Human Review.
 
 ## Milestone 6: Automated Eval Harness (`evals/`)
 - [ ] **6.1** Buat `backend/evals/generate_dataset.py` untuk men-generate 24 dokumen sintetis terprogram (6 per tipe dokumen: clean, blurry, tilted, arithmetic mismatch) beserta file `ground_truth.json`.
